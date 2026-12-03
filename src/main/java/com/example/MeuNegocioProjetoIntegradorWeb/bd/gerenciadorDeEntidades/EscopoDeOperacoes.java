@@ -39,8 +39,8 @@ public class EscopoDeOperacoes implements IEscopoOperacoes{
     return resultadoOpercao;
     } 
     
-    public void merge(Object o){
-    entitiManger.merge(o);
+    public<R> R merge(R objeto){
+     return entitiManger.merge(objeto);
     }
     
     public void persist(Object o){

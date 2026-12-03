@@ -140,7 +140,7 @@ public class DaoEntidadeCliente {
 
     }
     
-    public ResultadoIo<Void> editarCliente(EntidadeCliente entidadeCliente,List<EntidadeEndereco>listaEntidfadeEndereco,List<EntidadeTelefone> listaEntidadeTelefone){
+    public ResultadoIo<EntidadeCliente> editarCliente(EntidadeCliente entidadeCliente,List<EntidadeEndereco>listaEntidfadeEndereco,List<EntidadeTelefone> listaEntidadeTelefone){
     
        return gerenciadorDeEntidades.executarEntransacao(
                 escopo->{
@@ -152,8 +152,8 @@ public class DaoEntidadeCliente {
                 
                 entidadeCliente.setTelefones(listaEntidadeTelefone);
                 entidadeCliente.setEnderecos(listaEntidfadeEndereco);
-                escopo.merge(entidadeCliente);
-                return new ResultadoIo.OK<>(null);
+                
+                return new ResultadoIo.OK<>(escopo.merge(entidadeCliente));
                 }, 
                 erro->{
                 erro.printStackTrace();   
@@ -180,6 +180,7 @@ public class DaoEntidadeCliente {
                 return null;});
     
     }
+    
     public ResultadoIo<Void> apagarCliente(EntidadeCliente e){
     
     return gerenciadorDeEntidades.executarEntransacao(
@@ -206,5 +207,9 @@ public class DaoEntidadeCliente {
    
     }
     
+    public ResultadoIo<EntidadeCliente> salvarCliente(EntidadeCliente entidade){
+     return gerenciadorDeEntidades.executarEntransacao((comando)->{return new ResultadoIo.OK<>(comando.merge(entidade));},
+                                                       (erro)->{return new ResultadoIo.Erro<>(erro.getMessage());});
+    }    
    
 }

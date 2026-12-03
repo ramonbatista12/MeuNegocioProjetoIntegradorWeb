@@ -19,7 +19,7 @@ public interface IEscopoOperacoes {
     public CriteriaBuilder getCriteriaBuilder();
     public<R> R selectResultadoUnico(CriteriaQuery<R> query);
     public<R> List<R> selectList(CriteriaQuery<R> query);
-    public void merge(Object o);
+    public<R> R merge(R o);
     public void persist(Object o);
     public<R> void deletCriteria(CriteriaDelete<R> delete );
     public<R> void updateCriteria(CriteriaUpdate<R> update);

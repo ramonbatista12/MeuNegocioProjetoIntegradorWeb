@@ -7,6 +7,7 @@ package com.example.MeuNegocioProjetoIntegradorWeb.bd.daos;
 
 import com.example.MeuNegocioProjetoIntegradorWeb.bd.entidades.EntidadeTelefone;
 import com.example.MeuNegocioProjetoIntegradorWeb.bd.gerenciadorDeEntidades.GerenciadorDeEntidades;
+import com.example.MeuNegocioProjetoIntegradorWeb.bd.resultados.ResultadoIo;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,6 +40,11 @@ public class DaosTelefone {
     
    }
 
+   public ResultadoIo<EntidadeTelefone> salvarTelefone(EntidadeTelefone entidadeTelefone){
+    return gerenciadorDeEntidades.executarEntransacao((comando)->{return new ResultadoIo.OK<>(comando.merge(entidadeTelefone));},
+                                                      (erro)->{return  new ResultadoIo.Erro<>(erro.getMessage());});
+    
+   }
   
                 
 }

@@ -8,6 +8,7 @@ package com.example.MeuNegocioProjetoIntegradorWeb.bd.daos;
 
 import com.example.MeuNegocioProjetoIntegradorWeb.bd.entidades.EntidadeProdutoSelecionado;
 import com.example.MeuNegocioProjetoIntegradorWeb.bd.gerenciadorDeEntidades.GerenciadorDeEntidades;
+import com.example.MeuNegocioProjetoIntegradorWeb.bd.resultados.ResultadoIo;
 
 import jakarta.persistence.criteria.CriteriaQuery;
 import java.util.ArrayList;
@@ -70,6 +71,6 @@ public class DaosEntidadeProdutoSelecionado {
         
       
     }
-
+    
 }
 

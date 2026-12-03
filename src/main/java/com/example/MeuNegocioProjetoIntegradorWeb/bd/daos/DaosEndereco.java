@@ -7,6 +7,7 @@ package com.example.MeuNegocioProjetoIntegradorWeb.bd.daos;
 
 import com.example.MeuNegocioProjetoIntegradorWeb.bd.entidades.EntidadeEndereco;
 import com.example.MeuNegocioProjetoIntegradorWeb.bd.gerenciadorDeEntidades.GerenciadorDeEntidades;
+import com.example.MeuNegocioProjetoIntegradorWeb.bd.resultados.ResultadoIo;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,5 +37,12 @@ public class DaosEndereco {
         });
   
     }
- 
+    public ResultadoIo<EntidadeEndereco> inserirEndereco(EntidadeEndereco entidade){
+     return gerenciadorDeEntidades.executar(comando->{
+            comando.persist(entidade);
+            return new ResultadoIo.OK<>(this);
+     },(erro)->{
+      return new ResultadoIo.Erro<>(erro.getMessage());
+     });
+    }
 }

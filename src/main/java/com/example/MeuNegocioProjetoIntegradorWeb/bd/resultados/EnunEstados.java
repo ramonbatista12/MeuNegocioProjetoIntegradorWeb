@@ -51,7 +51,7 @@ public enum EnunEstados {
         if(en.getId()==id)return en;
     }
     
-    return null;
+    throw new RuntimeException("O valor de id inserido nao pode representar um estado valido de uma requisicao");
     }
     
 }
