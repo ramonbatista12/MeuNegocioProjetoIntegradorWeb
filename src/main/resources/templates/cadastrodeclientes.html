@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" data-bs-theme="light" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/bootstrapCss/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/tema.css}">
+</head>
+<body style="background-color: #f9f9ff;">
+    <div class="row" style="height: 100%;height: 100%;">
+    <div class="col-1 me-1" style="height: 100%;margin-right: 1px 1px solid gray; ">
+        <div class="d-flex flex-column " style="height:100% ; background-color: #d8e2ff;height:900px;">
+
+           <div class="d-flex flex-column align-items-center" style=" " >
+             <img th:src="@{/imagens/logo.svg}" style="width: 60px; height: 60px;"></img>
+           </div>
+            <div class="d-flex flex-column align-items-center" style=" " th:onclick="|navegarParaClientes()|" >
+             <img th:src="@{/imagens/ic_pessoas.svg}" style="width: 40px; height: 40px;"></img>
+            <h5>Pessoas</h5>
+            </div>
+            <div class="d-flex flex-column align-items-center" style=" " th:onclick="|navegarParaRequisicoes()|" >
+             <img th:src="@{/imagens/ic_requisicoes.svg}" style="width: 40px; height: 40px;"></img>
+            <h5>Requisições</h5>
+            </div>
+              <div class="d-flex flex-column align-items-center" style=" " th:onclick="|navegarParaProdutos()|" >
+             <img th:src="@{/imagens/ic_produtos.svg}" style="width: 40px; height: 40px;"></img>
+            <h5>Produtos</h5>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-10">
+    <div class="row" style="width: 100%; padding-top: 20px;">
+     
+        <div class="col-12 sm:col-6  mt-1" style="height: 300px;" >
+            <div class="card" style="background:#d8e2ff;height: 100%; width:100%; padding: 20px;">
+            <div class="row">
+              <div class="col-12">
+                <div class="row">
+                    <img th:src="@{/imagens/ic_pessoa.svg}" alt="pessoa" class="col-2">
+                    <h5 class="col-8 text-center">Dados do Cliente</h5>
+
+                </div>
+
+              </div>
+              <div class="col-12 mt-1">
+                <input type="text" class="form-control" placeholder="Nome">
+              </div>
+              <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <input type="text" class="form-control mt-1" placeholder="CPF">
+                    </div>
+                    <div class="col-5">
+                        <input type="text" class="form-control mt-1" placeholder="CNPJ">
+
+                </div>
+               </div>
+              </div>
+            </div> 
+            </div>
+      
+        </div>
+        <div class="col-12 sm:col-6  mt-1" style="height: 300px;" >
+            <div class="card" style="background:#d8e2ff;height: 100%; width:100%;padding: 20px;">
+                <div class="row">
+                    <div class="col-2">
+                        <img style="width: 25px; height: 25px;" th:src="@{/imagens/ic_localizacao.svg}" alt="localizacao" class="col-2">
+                     </div>
+                    <div class="col-6">
+                        <h5 class="text-center">Endereço</h5>
+                            
+                    </div> 
+                    <div class="col-4" style="height: 15px;">
+                        <button type="button" style="width: 100%; max-height: 35;min-height: 35px;" class="theme-primary btn-outline rounded-pill mt-1"
+                                th:onclick="|abrirModalEndereco()|">
+                        Adicionar
+                        </button>
+                        
+                    </div>
+                     <div class="col-12 mt-6 card overflow-y-auto overflow-x-hidden" style="background-color: #f3f3fa; width:90%;height:150px">
+                <div class="row mt-4" style="padding: 10px;">
+                
+                  
+                </div>
+                  
+                  <ul style="width: 100%;" class="list-group list-group-flush" id="lista_enderecos" >
+                    <li class="list-group-item" style="background-color: #f3f3fa; ">
+                        <div class="row">
+                            <div class="col-9">
+                                <p style="font-size: 12px;">Rua: Rua teste N: 123</p>
+
+                            </div>
+                            <div class="col-3 align-items-end float-end">
+                                <img th:src="@{/imagens/ic_editar.svg}" alt="editar" style="width: 20px; height: 20px;">
+                                <img th:src="@{/imagens/ic_delete.svg}" alt="delete" style="width: 20px; height: 20px;">
+                            </div>
+                            <div class="col-12">
+                                <p style="font-size: 12px;">Bairro: Bairro teste 15520-000-sao paulo</p>
+
+                            </div>
+                    </li>
+                  </ul>
+                </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 sm:col-6   mt-1 align-self-baseline" style="height: 300px;" >
+            <div class="card" style="background:#d8e2ff;height: 100%; width:100%; padding: 30px;">
+                <div class="row ">
+                    <div class="col-2">
+                        <img style="width: 25px; height: 25px;" th:src="@{/imagens/ic_telefone.svg}" alt="telefone" class="col-2">
+                     </div>
+                    <div class="col-6">
+                        <h5 class="text-center">Telefones</h5>
+                            
+                    </div> 
+                    <div class="col-4" style="height: 15px;">
+                        <button type="button"style="width: 100%; max-height: 35px;min-height: 35px;" class="theme-primary btn-outline rounded-pill mt-1"
+                                th:onclick="|abrirModalTelefone()|">
+                            Adicionar
+                        </button>
+                        
+                    </div>
+                <div class="col-12 card overflow-y-auto overflow-x-hidden mt-1" style="background-color: #f3f3fa; width:90%;height:150px; margin-top: 30px;">
+                <div class="row mt-1" style="padding: 10px;">
+                
+                  
+                  <ul style="width: 100%;" class="list-group list-group-flush" id="lista_telefones">
+                    <li class="list-group-item" style="background-color: #f3f3fa; ">
+                        <div class="row">
+                            <div class="col-9">
+                                <p style="font-size: 12px;">17 99999-9999</p>
+
+                            </div>
+                            <div class="col-3 align-items-end float-end">
+                                <img th:src="@{/imagens/ic_editar.svg}" alt="editar" style="width: 20px; height: 20px;">
+                                <img th:src="@{/imagens/ic_delete.svg}" alt="delete" style="width: 20px; height: 20px;">
+                            </div>
+                           
+                    </li>
+                  </ul>
+                </div>
+                </div>
+                
+                 
+            </div>
+        </div>
+
+    </div>
+   
+
+    </div>
+    <dialog class="dialog" id="dialogo_endereco">
+        <div class="dialog-header">
+            <h5 class="dialog-title">Adicionar Endereço</h5>
+            <button type="button" class="btn-close" aria-label="Close" th:onclick="|fecharModalEndereco()|"></button>
+        </div>
+        <div class="dialog-body">
+            <input type="text" class="form-control" placeholder="Rua" id="rua">
+            <input type="text" class="form-control mt-1" placeholder="CEP" id="cep">
+            <input type="text" class="form-control mt-1" placeholder="Complemento" id="complemento">
+            <input type="text" class="form-control mt-1" placeholder="Número" id="numero">
+            <input type="text" class="form-control mt-1" placeholder="Bairro" id="bairro">
+            <input type="text" class="form-control mt-1" placeholder="Cidade" id="cidade">
+            <input type="text" class="form-control mt-1" placeholder="Estado" id="estado">
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="theme-danger btn-outline" th:onclick="|fecharModalEndereco()|"> Cancelar</button>
+            <button type="button" class="theme-primary btn-solid" th:onclick="|salvarEndereco()|">Salvar</button>
+  
+        </div>
+           
+    </dialog>
+
+     <dialog class="dialog" id="dialogo_telefone">
+        <div class="dialog-header">
+            <h5 class="dialog-title">Adicionar Telefone</h5>
+            <button type="button" class="btn-close" aria-label="Close" th:onclick="|fecharModalTelefone()|"></button>
+        </div>
+        <div class="dialog-body">
+            <input type="text" class="form-control" placeholder="telefone" id="telefone">
+           
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="theme-danger btn-outline" th:onclick="|fecharModalTelefone()|"> Cancelar</button>
+            <button type="button" class="theme-primary btn-solid" th:onclick="|salvarTelefone()|">Salvar</button>
+
+        </div>
+     </dialog>
+    <script th:src="@{/bootstrapJs/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/navegacao.js}"></script>
+    <script th:src="@{/js/cadastro_enderecos.js}"></script>
+</body>
+</html>    
